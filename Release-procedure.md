@@ -75,4 +75,4 @@ In `src/code.py`, update the CNVkit version number in the Docker image tag. Chec
 
 Build as an applet and test it. Once verified OK, build as an app and publish:
 
-    $ dx build --app --publish
+    $ dx build . --app --publish -b <org>
