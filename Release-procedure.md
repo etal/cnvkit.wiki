@@ -8,11 +8,11 @@ Unit tests should be passing on TravisCI. Locally run the same unit tests tests 
     make test
     make all
 
-## Write release notes. Update documentation as needed.
+## Write release notes
 
 - Do `git log <previous-version>...HEAD > changelog.txt` to list all commit messages since the last release. Brew a cup of tea and edit these for human consumption (as Markdown). The commit messages mention relevant issue and pull request numbers; keep these, and check those conversations for details if anything is unclear. Thank all contributors by GitHub username.
 
-- Ensure the Sphinx documentation (`doc/`) includes all new changes. Use `git grep` to find all instances of specific commands/options/things.
+- Ensure the Sphinx documentation (`doc/`) includes all new changes. Use `git grep` to find all instances of specific commands/options/things. Update nearby documentation as needed.
 
 - Ensure dependency versions are correct and consistent between `setup.py`, `.travis.yml`, and `devtools/conda-recipe/meta.yaml`.
 
@@ -69,9 +69,9 @@ Create a new ["asset" for the Docker image](https://wiki.dnanexus.com/Developer-
 
 (This takes some time to build.)
 
-In `dxapp.json`, update the `assetDepends` field to specify the new record hash.
+In `dxapp.json`, update the `assetDepends` field to specify the new record hash, and update the CNVkit version number where it's specified.
 
-Check the source code and make any necessary changes.
+In `src/code.py`, update the CNVkit version number in the Docker image tag. Check the rest of the code and make any other necessary changes.
 
 Build as an applet and test it. Once verified OK, build as an app and publish:
 
