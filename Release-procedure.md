@@ -49,8 +49,8 @@ Edit `docker/Dockerfile` to specify the newly released stable version of CNVKit 
 
 Build the updated image:
 
-    $ sudo docker build . -t etal/cnvkit:<version>
-    $ sudo docker build . -t etal/cnvkit:latest
+    $ sudo docker build -t etal/cnvkit:<version> .
+    $ sudo docker build -t etal/cnvkit:latest .
 
 Verify that it launches:
 
