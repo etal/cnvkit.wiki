@@ -24,12 +24,18 @@ Commit.
 
 Use the changelog as the commit message.
 
+    $ git tag <version> -aF <changelog.md>
+
 Push, including tags.
+
+    $ git push --tags
 
 ### Build a source-only Python package for PyPI
 
     $ python setup.py build sdist
     $ twine upload dist/CNVkit-<version>.tar.gz
+
+(Ensure twine is [at least version 1.8.0](https://packaging.python.org/guides/migrating-to-pypi-org/#uploading).)
 
 ### Bump the version number in `cnvlib/_version.py`
 
