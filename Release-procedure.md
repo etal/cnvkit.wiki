@@ -64,33 +64,3 @@ Push to Docker Hub:
     $ sudo docker push etal/cnvkit:latest
 
 Commit and push the code to GitHub.
-
-### Update the DNAnexus app
-
-Create a new ["asset" for the Docker image](https://wiki.dnanexus.com/Developer-Tutorials/Using-Docker-Images):
-
-    $ sudo su; source /etc/profile.d/dnanexus.environment
-    $ dx login
-    $ dx select cnvkit-assets
-    $ dx-docker create-asset etal/cnvkit:<version>
-
-(This takes some time to build.)
-
-Update the app source code in the [cnvkit-dnanexus repo](https://github.com/etal/cnvkit-dnanexus):
-
-- In `dxapp.json`, update the `assetDepends` field for the current region (`aws:us-east-1`) to specify the new record hash (look it up with `dx ls -l`).
-- Also update the CNVkit version number where it's specified.
-- In `src/code.py`, update the CNVkit version number in the Docker image tag.
-- Check the rest of the code and make any other necessary changes.
-
-Build as an applet and test it. Once verified OK, clone the asset to the other DNAnexus regions:
-
-    $  dx-clone-asset --record record-<new asset record ID> --regions azure:westus aws:cn-north-1
-
-This will print the record IDs of the newly cloned assets in the region-specific DNAnexus projects. Copy these IDs into the `assetDepends` field for each region in `dxapp.json`.
-
-Finally, build as an app and publish:
-
-    $ dx build . --app --publish
-
-This will publish the app in all specified regions using the corresponding asset in each region-specific project.
