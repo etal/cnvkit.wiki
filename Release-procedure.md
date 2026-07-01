@@ -30,10 +30,18 @@ Push, including tags.
 
 GitHub Actions will recognize the new tag, build a docker container image for it, and upload it to Docker Hub automatically.
 
-### Build a source-only Python package for PyPI
+### Build a Python package for PyPI
+
+This produces both source-only and prebuilt-wheel assets and uploads them to PyPI:
 
     $ make build
     $ make upload-pypi
+
+### Promote the tag to a release in GitHub
+
+That's here: https://github.com/etal/cnvkit/tags
+
+Release notes should populate from the tag message. Confirm content and formatting.
 
 ### Bump the version number in `cnvlib/_version.py`
 
