@@ -18,6 +18,13 @@ Unit tests should be passing on GHA. Locally run the same unit tests tests and t
 
 Commit.
 
+### Build a Python package for PyPI
+
+This produces both source-only and prebuilt-wheel assets and uploads them to PyPI:
+
+    $ make build
+    $ make upload-pypi
+
 ### Tag the last commit with the stable version number
 
 Use the edited, summarized changelog as the commit message.
@@ -29,13 +36,6 @@ Push, including tags.
     $ git push --tags
 
 GitHub Actions will recognize the new tag, build a docker container image for it, and upload it to Docker Hub automatically.
-
-### Build a Python package for PyPI
-
-This produces both source-only and prebuilt-wheel assets and uploads them to PyPI:
-
-    $ make build
-    $ make upload-pypi
 
 ### Promote the tag to a release in GitHub
 
